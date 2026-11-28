@@ -89,7 +89,7 @@
 }
 
 :root {
-  --radius: 0.875rem;
+  --radius: 0.5rem;
 
   --background: oklch(0.977 0.008 115);
   --foreground: oklch(0.255 0.022 148);
@@ -172,7 +172,7 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    letter-spacing: -0.015em;
+    letter-spacing: 0;
     font-optical-sizing: auto;
   }
   :focus-visible {
@@ -224,7 +224,7 @@
 @utility eyebrow {
   font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0;
   text-transform: uppercase;
   color: var(--color-muted-foreground);
 }
@@ -299,4 +299,13 @@ html.reduce-motion *::before,
 html.reduce-motion *::after {
   animation-duration: 0.001ms !important;
   transition-duration: 0.001ms !important;
+}
+
+html.high-contrast {
+  --muted-foreground: oklch(0.34 0.02 150);
+  --border: oklch(0.6 0.02 150);
+  --primary: oklch(0.36 0.105 158);
+}
+@media (min-width: 1024px) {
+  [dir="rtl"] .app-sidebar { transform: translateX(0); }
 }

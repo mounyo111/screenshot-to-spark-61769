@@ -10,33 +10,232 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AssistantRouteImport } from './routes/assistant'
+import { Route as ImpactRouteImport } from './routes/impact'
+import { Route as ListingsRouteImport } from './routes/listings'
+import { Route as MarketplaceRouteImport } from './routes/marketplace'
+import { Route as MatchRouteImport } from './routes/match'
+import { Route as MessagesRouteImport } from './routes/messages'
+import { Route as PassportRouteImport } from './routes/passport'
+import { Route as PaymentsRouteImport } from './routes/payments'
+import { Route as PoolsRouteImport } from './routes/pools'
+import { Route as RequestsRouteImport } from './routes/requests'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as TradesRouteImport } from './routes/trades'
+import { Route as TrustRouteImport } from './routes/trust'
+import { Route as PoolsIdRouteImport } from './routes/pools_.$id'
+import { Route as TradesIdRouteImport } from './routes/trades_.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AssistantRoute = AssistantRouteImport.update({
+  id: '/assistant',
+  path: '/assistant',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ImpactRoute = ImpactRouteImport.update({
+  id: '/impact',
+  path: '/impact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ListingsRoute = ListingsRouteImport.update({
+  id: '/listings',
+  path: '/listings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MarketplaceRoute = MarketplaceRouteImport.update({
+  id: '/marketplace',
+  path: '/marketplace',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MatchRoute = MatchRouteImport.update({
+  id: '/match',
+  path: '/match',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MessagesRoute = MessagesRouteImport.update({
+  id: '/messages',
+  path: '/messages',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PassportRoute = PassportRouteImport.update({
+  id: '/passport',
+  path: '/passport',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PaymentsRoute = PaymentsRouteImport.update({
+  id: '/payments',
+  path: '/payments',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PoolsRoute = PoolsRouteImport.update({
+  id: '/pools',
+  path: '/pools',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RequestsRoute = RequestsRouteImport.update({
+  id: '/requests',
+  path: '/requests',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TradesRoute = TradesRouteImport.update({
+  id: '/trades',
+  path: '/trades',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TrustRoute = TrustRouteImport.update({
+  id: '/trust',
+  path: '/trust',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PoolsIdRoute = PoolsIdRouteImport.update({
+  id: '/pools_/$id',
+  path: '/pools/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TradesIdRoute = TradesIdRouteImport.update({
+  id: '/trades_/$id',
+  path: '/trades/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/assistant': typeof AssistantRoute
+  '/impact': typeof ImpactRoute
+  '/listings': typeof ListingsRoute
+  '/marketplace': typeof MarketplaceRoute
+  '/match': typeof MatchRoute
+  '/messages': typeof MessagesRoute
+  '/passport': typeof PassportRoute
+  '/payments': typeof PaymentsRoute
+  '/pools': typeof PoolsRoute
+  '/requests': typeof RequestsRoute
+  '/settings': typeof SettingsRoute
+  '/trades': typeof TradesRoute
+  '/trust': typeof TrustRoute
+  '/pools/$id': typeof PoolsIdRoute
+  '/trades/$id': typeof TradesIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/assistant': typeof AssistantRoute
+  '/impact': typeof ImpactRoute
+  '/listings': typeof ListingsRoute
+  '/marketplace': typeof MarketplaceRoute
+  '/match': typeof MatchRoute
+  '/messages': typeof MessagesRoute
+  '/passport': typeof PassportRoute
+  '/payments': typeof PaymentsRoute
+  '/pools': typeof PoolsRoute
+  '/requests': typeof RequestsRoute
+  '/settings': typeof SettingsRoute
+  '/trades': typeof TradesRoute
+  '/trust': typeof TrustRoute
+  '/pools/$id': typeof PoolsIdRoute
+  '/trades/$id': typeof TradesIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/assistant': typeof AssistantRoute
+  '/impact': typeof ImpactRoute
+  '/listings': typeof ListingsRoute
+  '/marketplace': typeof MarketplaceRoute
+  '/match': typeof MatchRoute
+  '/messages': typeof MessagesRoute
+  '/passport': typeof PassportRoute
+  '/payments': typeof PaymentsRoute
+  '/pools': typeof PoolsRoute
+  '/requests': typeof RequestsRoute
+  '/settings': typeof SettingsRoute
+  '/trades': typeof TradesRoute
+  '/trust': typeof TrustRoute
+  '/pools_/$id': typeof PoolsIdRoute
+  '/trades_/$id': typeof TradesIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/assistant'
+    | '/impact'
+    | '/listings'
+    | '/marketplace'
+    | '/match'
+    | '/messages'
+    | '/passport'
+    | '/payments'
+    | '/pools'
+    | '/requests'
+    | '/settings'
+    | '/trades'
+    | '/trust'
+    | '/pools/$id'
+    | '/trades/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/assistant'
+    | '/impact'
+    | '/listings'
+    | '/marketplace'
+    | '/match'
+    | '/messages'
+    | '/passport'
+    | '/payments'
+    | '/pools'
+    | '/requests'
+    | '/settings'
+    | '/trades'
+    | '/trust'
+    | '/pools/$id'
+    | '/trades/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/assistant'
+    | '/impact'
+    | '/listings'
+    | '/marketplace'
+    | '/match'
+    | '/messages'
+    | '/passport'
+    | '/payments'
+    | '/pools'
+    | '/requests'
+    | '/settings'
+    | '/trades'
+    | '/trust'
+    | '/pools_/$id'
+    | '/trades_/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AssistantRoute: typeof AssistantRoute
+  ImpactRoute: typeof ImpactRoute
+  ListingsRoute: typeof ListingsRoute
+  MarketplaceRoute: typeof MarketplaceRoute
+  MatchRoute: typeof MatchRoute
+  MessagesRoute: typeof MessagesRoute
+  PassportRoute: typeof PassportRoute
+  PaymentsRoute: typeof PaymentsRoute
+  PoolsRoute: typeof PoolsRoute
+  RequestsRoute: typeof RequestsRoute
+  SettingsRoute: typeof SettingsRoute
+  TradesRoute: typeof TradesRoute
+  TrustRoute: typeof TrustRoute
+  PoolsIdRoute: typeof PoolsIdRoute
+  TradesIdRoute: typeof TradesIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +247,131 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/assistant': {
+      id: '/assistant'
+      path: '/assistant'
+      fullPath: '/assistant'
+      preLoaderRoute: typeof AssistantRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/impact': {
+      id: '/impact'
+      path: '/impact'
+      fullPath: '/impact'
+      preLoaderRoute: typeof ImpactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/listings': {
+      id: '/listings'
+      path: '/listings'
+      fullPath: '/listings'
+      preLoaderRoute: typeof ListingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/marketplace': {
+      id: '/marketplace'
+      path: '/marketplace'
+      fullPath: '/marketplace'
+      preLoaderRoute: typeof MarketplaceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/match': {
+      id: '/match'
+      path: '/match'
+      fullPath: '/match'
+      preLoaderRoute: typeof MatchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/messages': {
+      id: '/messages'
+      path: '/messages'
+      fullPath: '/messages'
+      preLoaderRoute: typeof MessagesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/passport': {
+      id: '/passport'
+      path: '/passport'
+      fullPath: '/passport'
+      preLoaderRoute: typeof PassportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/payments': {
+      id: '/payments'
+      path: '/payments'
+      fullPath: '/payments'
+      preLoaderRoute: typeof PaymentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pools': {
+      id: '/pools'
+      path: '/pools'
+      fullPath: '/pools'
+      preLoaderRoute: typeof PoolsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/requests': {
+      id: '/requests'
+      path: '/requests'
+      fullPath: '/requests'
+      preLoaderRoute: typeof RequestsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/trades': {
+      id: '/trades'
+      path: '/trades'
+      fullPath: '/trades'
+      preLoaderRoute: typeof TradesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/trust': {
+      id: '/trust'
+      path: '/trust'
+      fullPath: '/trust'
+      preLoaderRoute: typeof TrustRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pools_/$id': {
+      id: '/pools_/$id'
+      path: '/pools/$id'
+      fullPath: '/pools/$id'
+      preLoaderRoute: typeof PoolsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/trades_/$id': {
+      id: '/trades_/$id'
+      path: '/trades/$id'
+      fullPath: '/trades/$id'
+      preLoaderRoute: typeof TradesIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AssistantRoute: AssistantRoute,
+  ImpactRoute: ImpactRoute,
+  ListingsRoute: ListingsRoute,
+  MarketplaceRoute: MarketplaceRoute,
+  MatchRoute: MatchRoute,
+  MessagesRoute: MessagesRoute,
+  PassportRoute: PassportRoute,
+  PaymentsRoute: PaymentsRoute,
+  PoolsRoute: PoolsRoute,
+  RequestsRoute: RequestsRoute,
+  SettingsRoute: SettingsRoute,
+  TradesRoute: TradesRoute,
+  TrustRoute: TrustRoute,
+  PoolsIdRoute: PoolsIdRoute,
+  TradesIdRoute: TradesIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
