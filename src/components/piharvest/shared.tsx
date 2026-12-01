@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { cloneElement, isValidElement, useId, useState, type ReactElement, type ReactNode } from 'react';
 import { ArrowUpRight, Heart, MapPin, Star, Package, Truck } from 'lucide-react';
 import { Link } from '@tanstack/react-router';
 import { Button } from '@/components/ui/button';
@@ -19,7 +19,7 @@ export function Status({value}: {value:string}) { const {t}=useI18n(); return <s
 export function Empty({children}: {children?:ReactNode}) {const {t}=useI18n();return <div className="py-16 text-center"><Package className="mx-auto mb-4 size-9 text-muted-foreground"/><h2 className="text-xl">{t('No results')}</h2><p className="mt-2 text-muted-foreground">{children ?? t('Try adjusting your filters.')}</p></div>;}
 export function Metric({label,value,detail,icon}: {label:string;value:ReactNode;detail?:ReactNode;icon?:ReactNode}) {const {t}=useI18n();return <div className="min-w-0 border-e border-border pe-5 last:border-e-0"><div className="mb-3 flex items-center justify-between gap-2 text-sm text-muted-foreground">{t(label)}{icon}</div><div className="text-3xl font-semibold tabular-nums">{value}</div>{detail && <div className="mt-2 text-xs text-muted-foreground">{detail}</div>}</div>;}
 export function Progress({value}: {value:number}) {return <div className="h-2 w-full overflow-hidden rounded-full bg-secondary" role="progressbar" aria-valuenow={value} aria-valuemin={0} aria-valuemax={100}><div className="h-full bg-primary transition-all" style={{width:`${Math.min(100,Math.max(0,value))}%`}}/></div>;}
-export function Field({label,children}: {label:string;children:ReactNode}) {const {t}=useI18n();return <label className="flex min-w-0 flex-col gap-2 text-sm font-medium">{t(label)}{children}</label>;}
+export function Field({label,children}: {label:string;children:ReactNode}) {const {t}=useI18n();const id=useId();return <div className="flex min-w-0 flex-col gap-2 text-sm font-medium"><label id={`${id}-label`} htmlFor={id}>{t(label)}</label>{isValidElement(children)?cloneElement(children as ReactElement<{id:string;'aria-labelledby':string}>,{id,'aria-labelledby':`${id}-label`}):children}</div>;}
 export const inputClass = 'h-11 w-full min-w-0 rounded-md border border-input bg-card px-3 text-sm text-foreground focus:outline-ring';
 export function ListingCard({listing,compact=false}: {listing:Listing;compact?:boolean}) {
  const {t,number}=useI18n();const state=useDemoState();const users=useUsers();const seller=users[listing.sellerId];
