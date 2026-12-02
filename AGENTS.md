@@ -34,3 +34,4 @@ use the editor.
 - Keep demo commerce in the shared local external store, hydrate after mount, and derive each screen through selectors; this keeps sample records consistent without claiming a backend.
 - Keep translations in the shared i18n dictionary and pre-authored localized sample texts; do not silently translate user-authored trade terms.
 - Compute matching, pool totals and allowed trade transitions in pure library modules; test quantities and transition rules independently of presentation.
+- Compress visitor-selected produce photos in a browser event handler and keep them in local demo state; this avoids implying uploads to a shared storage service.

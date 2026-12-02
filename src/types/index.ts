@@ -85,6 +85,8 @@ export interface Listing {
   sellerId: string;
   cropId: CropId;
   variety?: string;
+  /** Compressed photo selected by the visitor; stored only in local demo state. */
+  photoUrl?: string;
   quantity: number;
   unit: Unit;
   /** Price per kg in KES (sample). */
