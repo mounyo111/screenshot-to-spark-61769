@@ -143,7 +143,18 @@ export function SmartMatch({ request }: { request?: string }) {
             </div>
             <Progress value={result.coveragePct} />
           </div>
-          <div className="mb-5 flex flex-wrap gap-2">
+          {result.allocations.length > 0 && (
+            <div className="mb-5 rounded-lg bg-secondary p-4">
+              <p className="text-xs font-semibold uppercase text-primary">{t("Allocation plan")}</p>
+              <p className="mt-2 text-lg font-semibold tabular-nums">
+                {result.allocations.map((a) => number(a.allocatedKg)).join(" + ")} = {number(result.matchedKg)} kg
+              </p>
+              <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                {t("Matched by crop, distance, price, availability and grade.")}
+              </p>
+            </div>
+          )}
+          <div className="mb-2 flex flex-wrap gap-2">
             <Button
               disabled={!result.matchedKg}
               onClick={() => {
@@ -158,7 +169,7 @@ export function SmartMatch({ request }: { request?: string }) {
               }}
             >
               {reserved ? <Check /> : <Sparkles />}
-              {t(reserved ? "Saved on this device" : "Reserve available supply")}
+              {t(reserved ? "Saved on this device" : "Save allocation on this device")}
             </Button>
             <Button variant="outline" onClick={() => toggleGapAlert(key)}>
               <Bell />
@@ -171,6 +182,9 @@ export function SmartMatch({ request }: { request?: string }) {
               </Link>
             </Button>
           </div>
+          <p className="mb-5 text-xs text-muted-foreground">
+            {t("No produce is reserved and no suppliers are notified.")}
+          </p>
           {result.allocations.length ? (
             result.allocations.map(({ candidate: c, allocatedKg }) => (
               <article key={c.listing.id} className="border-b py-5">

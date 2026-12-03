@@ -1419,6 +1419,118 @@ const rows: [string, string, string, string, string, string][] = [
     "Entrada de voz no conectada",
     "الإدخال الصوتي غير متصل",
   ],
+  ["90 kg bag", "90 kg bag", "Gunia la kg 90", "Sac de 90 kg", "Saco de 90 kg", "كيس 90 كغ"],
+  ["25 kg crate", "25 kg crate", "Sanduku la kg 25", "Caisse de 25 kg", "Caja de 25 kg", "صندوق 25 كغ"],
+  ["tonne", "tonne", "tani", "tonne", "tonelada", "طن"],
+  ["Language settings", "Language settings", "Mipangilio ya lugha", "Paramètres de langue", "Configuración de idioma", "إعدادات اللغة"],
+  ["Grid / list", "Grid / list", "Gridi / orodha", "Grille / liste", "Cuadrícula / lista", "شبكة / قائمة"],
+  ["Menu", "Menu", "Menyu", "Menu", "Menú", "القائمة"],
+  [
+    "Save allocation on this device",
+    "Save allocation on this device",
+    "Hifadhi mgao kwenye kifaa hiki",
+    "Enregistrer l’allocation sur cet appareil",
+    "Guardar asignación en este dispositivo",
+    "احفظ التخصيص على هذا الجهاز",
+  ],
+  [
+    "No produce is reserved and no suppliers are notified.",
+    "No produce is reserved and no suppliers are notified.",
+    "Hakuna mazao yaliyohifadhiwa wala wasambazaji waliarifiwa.",
+    "Aucun produit n’est réservé et aucun fournisseur n’est informé.",
+    "No se reserva ningún producto ni se notifica a los proveedores.",
+    "لا يتم حجز أي منتجات ولا يتم إخطار الموردين.",
+  ],
+  [
+    "Matched by crop, distance, price, availability and grade.",
+    "Matched by crop, distance, price, availability and grade.",
+    "Mgao umezingatia zao, umbali, bei, upatikanaji na daraja.",
+    "Correspondance selon le produit, la distance, le prix, la disponibilité et la qualité.",
+    "Coincidencia por cultivo, distancia, precio, disponibilidad y calidad.",
+    "تمت المطابقة حسب المحصول والمسافة والسعر والتوفر والجودة.",
+  ],
+  ["Allocation plan", "Allocation plan", "Mpango wa mgao", "Plan d’allocation", "Plan de asignación", "خطة التخصيص"],
+  [
+    "A farmer with a fresh harvest in Kenya",
+    "A farmer with a fresh harvest in Kenya",
+    "Mkulima mwenye mavuno mapya nchini Kenya",
+    "Une agricultrice avec sa récolte fraîche au Kenya",
+    "Una agricultora con su cosecha fresca en Kenia",
+    "مزارعة تحمل محصولاً طازجاً في كينيا",
+  ],
+  [
+    "Farmers loading produce together",
+    "Farmers loading produce together",
+    "Wakulima wakipakia mazao pamoja",
+    "Des agriculteurs chargent ensemble leurs produits",
+    "Agricultores cargando productos juntos",
+    "مزارعون يحمّلون المحاصيل معاً",
+  ],
+  [
+    "Fresh produce at a local Kenyan market",
+    "Fresh produce at a local Kenyan market",
+    "Mazao mapya katika soko la Kenya",
+    "Produits frais sur un marché local kenyan",
+    "Productos frescos en un mercado local de Kenia",
+    "محاصيل طازجة في سوق كيني محلي",
+  ],
+  ["Sample profile not found", "Sample profile not found", "Wasifu wa mfano haupatikani", "Profil de démonstration introuvable", "Perfil de ejemplo no encontrado", "الملف التجريبي غير موجود"],
+  ["Sample passport not found", "Sample passport not found", "Pasipoti ya mfano haipatikani", "Passeport de démonstration introuvable", "Pasaporte de ejemplo no encontrado", "جواز المحصول التجريبي غير موجود"],
+  ["No demo conversations yet", "No demo conversations yet", "Bado hakuna mazungumzo ya mfano", "Aucune conversation de démonstration", "Aún no hay conversaciones de demostración", "لا توجد محادثات تجريبية بعد"],
+  [
+    "Start a conversation from a produce listing.",
+    "Start a conversation from a produce listing.",
+    "Anza mazungumzo kutoka kwa tangazo la zao.",
+    "Commencez une conversation depuis une annonce.",
+    "Inicia una conversación desde un anuncio.",
+    "ابدأ محادثة من إعلان محصول.",
+  ],
+  [
+    "Pi Network integration preview",
+    "Pi Network integration preview",
+    "Muonekano wa muunganisho wa Pi Network",
+    "Aperçu de l’intégration Pi Network",
+    "Vista previa de la integración con Pi Network",
+    "معاينة تكامل Pi Network",
+  ],
+  ["Sample farmer profiles", "Sample farmer profiles", "Wasifu wa wakulima wa mfano", "Profils d’agriculteurs de démonstration", "Perfiles de agricultores de ejemplo", "ملفات مزارعين تجريبية"],
+  [
+    "Simulated completed trade volume",
+    "Simulated completed trade volume",
+    "Kiasi cha biashara zilizokamilika kwa mfano",
+    "Volume d’échanges simulés terminés",
+    "Volumen de operaciones simuladas completadas",
+    "حجم الصفقات التجريبية المكتملة",
+  ],
+  [
+    "Sample journey — not independently verified",
+    "Sample journey — not independently verified",
+    "Safari ya mfano — haijathibitishwa na mwingine",
+    "Parcours de démonstration — non vérifié indépendamment",
+    "Recorrido de ejemplo — no verificado independientemente",
+    "رحلة تجريبية — لم يتم التحقق منها بشكل مستقل",
+  ],
+  ["Remaining gap: {kg} kg", "Remaining gap: {kg} kg", "Pengo linalobaki: kg {kg}", "Manque restant : {kg} kg", "Cantidad restante: {kg} kg", "الكمية المتبقية: {kg} كغ"],
+  ["Page not found", "Page not found", "Ukurasa haupatikani", "Page introuvable", "Página no encontrada", "الصفحة غير موجودة"],
+  [
+    "The page you're looking for doesn't exist or has been moved.",
+    "The page you're looking for doesn't exist or has been moved.",
+    "Ukurasa unaoutafuta haupo au umehamishwa.",
+    "La page que vous recherchez n’existe pas ou a été déplacée.",
+    "La página que buscas no existe o se ha movido.",
+    "الصفحة التي تبحث عنها غير موجودة أو تم نقلها.",
+  ],
+  ["Go home", "Go home", "Rudi mwanzoni", "Retour à l’accueil", "Ir al inicio", "العودة إلى الرئيسية"],
+  ["This page didn't load", "This page didn't load", "Ukurasa huu haujapakiwa", "Cette page ne s’est pas chargée", "Esta página no se cargó", "لم يتم تحميل هذه الصفحة"],
+  [
+    "Something went wrong on our end. You can try refreshing or head back home.",
+    "Something went wrong on our end. You can try refreshing or head back home.",
+    "Hitilafu imetokea. Jaribu kupakia upya au rudi mwanzoni.",
+    "Une erreur est survenue. Actualisez la page ou retournez à l’accueil.",
+    "Algo salió mal. Prueba a actualizar o vuelve al inicio.",
+    "حدث خطأ ما. يمكنك تحديث الصفحة أو العودة إلى الرئيسية.",
+  ],
+  ["Try again", "Try again", "Jaribu tena", "Réessayer", "Intentar de nuevo", "حاول مرة أخرى"],
   ["views", "views", "mitazamo", "vues", "vistas", "مشاهدات"],
   ["inquiries", "inquiries", "maulizo", "demandes", "consultas", "استفسارات"],
 ];
@@ -1453,17 +1565,22 @@ function subscribe(fn: () => void) {
     listeners.delete(fn);
   };
 }
+export function translate(
+  language: LanguageCode,
+  key: string,
+  vars?: Record<string, string | number>,
+) {
+  let text = dictionaries[language][key] ?? dictionaries.en[key] ?? key;
+  for (const [k, v] of Object.entries(vars ?? {})) text = text.replaceAll(`{${k}}`, String(v));
+  return text;
+}
 export function useI18n() {
   const language = useSyncExternalStore(
     subscribe,
     () => current,
     () => "en" as LanguageCode,
   );
-  const t = (key: string, vars?: Record<string, string | number>) => {
-    let text = dictionaries[language][key] ?? dictionaries.en[key] ?? key;
-    for (const [k, v] of Object.entries(vars ?? {})) text = text.replaceAll(`{${k}}`, String(v));
-    return text;
-  };
+  const t = (key: string, vars?: Record<string, string | number>) => translate(language, key, vars);
   const number = (value: number) =>
     new Intl.NumberFormat(language === "sw" ? "sw-KE" : language, {
       maximumFractionDigits: 1,
