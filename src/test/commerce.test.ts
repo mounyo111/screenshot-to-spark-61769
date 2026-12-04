@@ -1,7 +1,8 @@
 import { describe, it, expect } from "vitest";
 import { matchSupply, type SourcingNeed } from "@/lib/matching";
 import { poolTotals, clampContribution } from "@/lib/pools";
-import { canTransition } from "@/lib/trades";
+import { canTransition, rulesFrom } from "@/lib/trades";
+import type { TradeStatus } from "@/types";
 import { toKg } from "@/data/catalog";
 import { demoListings } from "@/data/demoListings";
 import { demoPools } from "@/data/demoPools";
@@ -26,6 +27,14 @@ describe("PiHarvest sample commerce", () => {
     expect(result.allocations.map((a) => a.allocatedKg).sort((a, b) => a - b)).toEqual([
       80, 100, 120, 150,
     ]);
+  });
+  it("allocates each listing once and never above its available quantity", () => {
+    const result = matchSupply(need, demoListings, getUser);
+    const ids = result.allocations.map((a) => a.candidate.listing.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const allocation of result.allocations) {
+      expect(allocation.allocatedKg).toBeLessThanOrEqual(allocation.candidate.availableKg);
+    }
   });
   it("caps matching allocations at the adjusted request quantity", () => {
     const result = matchSupply({ ...need, quantityKg: 200 }, demoListings, getUser);
@@ -100,5 +109,29 @@ describe("PiHarvest sample commerce", () => {
   });
   it("prevents skipping from proposed to completed", () => {
     expect(canTransition({ status: "proposed" }, "completed", "buyer").ok).toBe(false);
+  });
+  it("supports the complete proposed-to-completed demo lifecycle", () => {
+    const path: TradeStatus[] = [
+      "awaiting_agreement",
+      "confirmed",
+      "gathering_supply",
+      "ready_for_dispatch",
+      "in_transit",
+      "delivered",
+      "awaiting_confirmation",
+      "completed",
+    ];
+    let status: TradeStatus = "proposed";
+    for (const next of path) {
+      const rule = rulesFrom(status).find((r) => r.to === next);
+      expect(rule).toBeDefined();
+      if (!rule) throw new Error(`Missing transition ${status} -> ${next}`);
+      expect(canTransition({ status }, next, rule.by).ok).toBe(true);
+      status = next;
+    }
+    expect(status).toBe("completed");
+  });
+  it("allows the seller to decline a proposed offer", () => {
+    expect(canTransition({ status: "proposed" }, "cancelled", "seller").ok).toBe(true);
   });
 });

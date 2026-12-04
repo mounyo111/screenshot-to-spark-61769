@@ -43,7 +43,7 @@ export function Pools() {
       <section className="relative -mx-5 mb-7 h-52 overflow-hidden bg-forest md:-mx-9">
         <img
           src={images.cooperative}
-          alt="Farmers loading produce together"
+          alt={t("Farmers loading produce together")}
           className="absolute inset-0 h-full w-full object-cover"
         />
         <div className="absolute inset-0 bg-hero-scrim" />
@@ -108,7 +108,7 @@ export function Pools() {
             onSubmit={(e) => {
               e.preventDefault();
               if (target <= 0 || !point.trim() || deadline < todayIso()) {
-                setError(t("Please complete all required fields."));
+                setError("Please complete all required fields.");
                 return;
               }
               createPool({
@@ -158,7 +158,7 @@ export function Pools() {
             </Field>
             {error && (
               <p role="alert" className="text-sm text-destructive">
-                {error}
+                {t(error)}
               </p>
             )}
             <Button type="submit">{t("Create pool")}</Button>
@@ -175,7 +175,7 @@ export function PoolDetail({ id }: { id: string }) {
   const state = useDemoState();
   const listings = useListings();
   const [amount, setAmount] = useState(String(state.myContributions[id] ?? 50));
-  const [error, setError] = useState("");
+  const [error, setError] = useState(false);
   if (!pool) return <Empty />;
   const totals = poolTotals(pool);
   const mine = pool.contributions.find((c) => c.farmerId === DEMO_FARMER_ID)?.quantityKg ?? 0;
@@ -190,11 +190,11 @@ export function PoolDetail({ id }: { id: string }) {
     if (!pool) return;
     const value = Number(amount);
     if (!Number.isFinite(value) || value < 0 || value > max) {
-      setError(`${t("Your contribution (kg)")}: 0–${number(max)}`);
+      setError(true);
       return;
     }
     setMyContribution(id, value);
-    setError("");
+    setError(false);
     toast.success(t("Saved on this device"));
   }
   return (
@@ -295,7 +295,7 @@ export function PoolDetail({ id }: { id: string }) {
               )}
               {error && (
                 <p role="alert" className="my-3 text-sm text-destructive">
-                  {error}
+                  {t("Your contribution (kg)")}: 0–{number(max)}
                 </p>
               )}
               <Button

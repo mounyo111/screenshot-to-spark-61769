@@ -175,7 +175,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               variant="ghost"
               size="icon"
               className="lg:hidden"
-              aria-label="Menu"
+              aria-label={t("Menu")}
               onClick={() => setMenu(!menu)}
             >
               {menu ? <X /> : <Menu />}

@@ -6,20 +6,29 @@ import { PageTitle, inputClass } from "@/components/piharvest/shared";
 import { useI18n } from "@/i18n";
 import { usePools } from "@/lib/selectors";
 import { poolTotals } from "@/lib/pools";
+import { isGapPrompt } from "@/lib/assistant";
 export function Assistant() {
   const { t } = useI18n();
   const pool = usePools().find((p) => p.id === "p-potatoes-500");
   const [text, setText] = useState("");
-  const [messages, setMessages] = useState<{ text: string; answer: string }[]>([]);
-  function send(prompt: string) {
+  const [messages, setMessages] = useState<
+    { prompt: string; promptKey?: string; answerKey: string; kg?: number }[]
+  >([]);
+  function send(prompt: string, promptKey?: string) {
     if (!prompt.trim()) return;
-    const answer =
-      prompt.toLowerCase().includes("gap") || prompt.toLowerCase().includes("more")
-        ? `${pool ? poolTotals(pool).remainingKg : 50} kg · ${t("Remaining gap")}`
-        : t(
-            "Use the related action below to continue. This is a pre-authored sample interaction, not a live AI response.",
-          );
-    setMessages((m) => [...m, { text: t(prompt), answer }]);
+    const gap = isGapPrompt(promptKey ?? prompt);
+    const kg = pool ? poolTotals(pool).remainingKg : 50;
+    setMessages((m) => [
+      ...m,
+      {
+        prompt,
+        ...(promptKey ? { promptKey } : {}),
+        answerKey: gap
+          ? "Remaining gap: {kg} kg"
+          : "Use the related action below to continue. This is a pre-authored sample interaction, not a live AI response.",
+        ...(gap ? { kg } : {}),
+      },
+    ]);
     setText("");
   }
   return (
@@ -43,7 +52,7 @@ export function Assistant() {
               key={p}
               variant="outline"
               className="h-auto whitespace-normal py-3 text-start"
-              onClick={() => send(p)}
+              onClick={() => send(p, p)}
             >
               {t(p)}
             </Button>
@@ -52,10 +61,12 @@ export function Assistant() {
         <div className="min-h-64 space-y-5">
           {messages.map((m, i) => (
             <div key={i}>
-              <p className="mb-3 border-b pb-3 text-sm">{m.text}</p>
+              <p className="mb-3 border-b pb-3 text-sm">{m.promptKey ? t(m.promptKey) : m.prompt}</p>
               <div className="border-s-2 border-primary ps-4">
                 <span className="text-xs font-semibold text-primary">{t("Sample response")}</span>
-                <p className="mt-2 text-sm leading-relaxed">{m.answer}</p>
+                <p className="mt-2 text-sm leading-relaxed">
+                  {t(m.answerKey, m.kg === undefined ? undefined : { kg: m.kg })}
+                </p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   <Button asChild variant="outline" size="sm">
                     <Link to="/listings" search={{ create: true }}>
@@ -87,8 +98,8 @@ export function Assistant() {
             variant="outline"
             size="icon"
             disabled
-            title="Voice input not connected"
-            aria-label="Voice input not connected"
+            title={t("Voice input not connected")}
+            aria-label={t("Voice input not connected")}
           >
             <Mic />
           </Button>
@@ -116,7 +127,7 @@ export function Payments() {
         <div className="flex items-center gap-5 border-b py-7">
           <span className="font-display text-7xl text-primary">π</span>
           <div>
-            <h2 className="text-3xl">{t("PiHarvest × Pi Network")}</h2>
+            <h2 className="text-3xl">{t("Pi Network integration preview")}</h2>
             <p className="mt-2 text-sm text-warning-foreground">{t("Not connected")}</p>
           </div>
         </div>

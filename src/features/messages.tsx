@@ -209,7 +209,9 @@ export function Messages({ seller, context }: { seller?: string; context?: strin
               </form>
             </>
           ) : (
-            <Empty />
+            <Empty title="No demo conversations yet">
+              {t("Start a conversation from a produce listing.")}
+            </Empty>
           )}
         </section>
       </div>

@@ -62,7 +62,7 @@ export function Settings() {
           <h2 className="mb-5 mt-8 text-2xl">{t("Preferred language")}</h2>
           <select
             className={inputClass}
-            aria-label="Language settings"
+            aria-label={t("Language settings")}
             value={language}
             onChange={(e) => setLanguage(e.target.value as LanguageCode)}
           >

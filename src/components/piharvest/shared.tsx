@@ -58,12 +58,12 @@ export function Status({ value }: { value: string }) {
     </span>
   );
 }
-export function Empty({ children }: { children?: ReactNode }) {
+export function Empty({ title = "No results", children }: { title?: string; children?: ReactNode }) {
   const { t } = useI18n();
   return (
     <div className="py-16 text-center">
       <Package className="mx-auto mb-4 size-9 text-muted-foreground" />
-      <h2 className="text-xl">{t("No results")}</h2>
+      <h2 className="text-xl">{t(title)}</h2>
       <p className="mt-2 text-muted-foreground">{children ?? t("Try adjusting your filters.")}</p>
     </div>
   );

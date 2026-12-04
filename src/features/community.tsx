@@ -23,7 +23,7 @@ export function Trust({ user }: { user?: string }) {
   const users = useUsers();
   const me = usePersona();
   const profile = users[user ?? me.id];
-  if (!profile) return <Empty />;
+  if (!profile) return <Empty title="Sample profile not found" />;
   const trust = profile.trust;
   return (
     <>
@@ -115,7 +115,7 @@ export function Passport({ id = "pp-potato-1000" }: { id?: string }) {
   const users = useUsers();
   const [selected, setSelected] = useState(id);
   const passport = demoPassports.find((p) => p.id === selected);
-  if (!passport) return <Empty />;
+  if (!passport) return <Empty title="Sample passport not found" />;
   return (
     <>
       <PageTitle title="Produce Passport">
@@ -167,7 +167,10 @@ export function Passport({ id = "pp-potato-1000" }: { id?: string }) {
               {passport.qualityNotes.map((q) => t(q.replaceAll("_", " "))).join(" · ")}
             </p>
           </div>
-          <h2 className="mb-6 mt-7 text-2xl">{t("Trade journey")}</h2>
+          <h2 className="mb-2 mt-7 text-2xl">{t("Trade journey")}</h2>
+          <p className="mb-6 text-xs text-muted-foreground">
+            {t("Sample journey — not independently verified")}
+          </p>
           {passport.events.map((e) => (
             <div key={e.id} className="flex gap-4 border-s pb-6 ps-5">
               <CheckCircle2 className="size-5 shrink-0 text-primary" />
@@ -229,7 +232,7 @@ export function Impact() {
       <section className="relative -mx-5 mb-8 min-h-64 bg-forest md:-mx-9">
         <img
           src={images.market}
-          alt="Fresh produce at a local Kenyan market"
+          alt={t("Fresh produce at a local Kenyan market")}
           className="absolute inset-0 h-full w-full object-cover"
         />
         <div className="absolute inset-0 bg-hero-scrim" />
@@ -241,12 +244,12 @@ export function Impact() {
       </section>
       <div className="grid grid-cols-2 gap-y-7 border-b pb-7 md:grid-cols-4">
         <Metric
-          label="Farmers connected"
+          label="Sample farmer profiles"
           value={farmers.length}
           icon={<Users className="size-4" />}
         />
         <Metric
-          label="Produce traded"
+          label="Simulated completed trade volume"
           value={`${number(completed.reduce((s, tr) => s + tr.quantityKg, 0))} kg`}
         />
         <Metric label="Supply pooled" value={`${number(pooled)} kg`} />

@@ -53,7 +53,7 @@ export function Overview() {
       <section className="relative -mx-5 mb-7 min-h-[285px] overflow-hidden bg-forest md:-mx-9 md:min-h-[310px]">
         <img
           src={images.heroFarmer}
-          alt="A farmer with a fresh harvest in Kenya"
+          alt={t("A farmer with a fresh harvest in Kenya")}
           className="absolute inset-0 h-full w-full object-cover object-[center_45%]"
         />
         <div className="absolute inset-0 bg-hero-scrim" />

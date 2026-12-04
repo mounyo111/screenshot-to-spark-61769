@@ -96,6 +96,7 @@ export function UnitSelect({
   id?: string;
   "aria-labelledby"?: string;
 }) {
+  const { t } = useI18n();
   return (
     <select
       {...accessibility}
@@ -105,7 +106,7 @@ export function UnitSelect({
     >
       {UNITS.map((c) => (
         <option key={c} value={c}>
-          {c === "bag90" ? "90 kg bag" : c === "crate25" ? "25 kg crate" : c}
+          {t(c === "bag90" ? "90 kg bag" : c === "crate25" ? "25 kg crate" : c)}
         </option>
       ))}
     </select>
@@ -156,7 +157,7 @@ export function ProduceForm({
   const [photoLoading, setPhotoLoading] = useState(false);
   function save(draft = false) {
     if (!Number.isFinite(Number(quantity)) || Number(quantity) <= 0) {
-      setError(t("Please enter a positive quantity."));
+      setError("Please enter a positive quantity.");
       return;
     }
     if (
@@ -168,15 +169,15 @@ export function ProduceForm({
       (listing && !description.trim()) ||
       (listing && !pickup && !delivery)
     ) {
-      setError(t("Please complete all required fields."));
+      setError("Please complete all required fields.");
       return;
     }
     if (!listing && date < todayIso()) {
-      setError(t("Required date cannot be in the past."));
+      setError("Required date cannot be in the past.");
       return;
     }
     if (listing && available < date) {
-      setError(t("Availability cannot precede harvest."));
+      setError("Availability cannot precede harvest.");
       return;
     }
     const common = { cropId, quantity: Number(quantity), unit, locationId: location };
@@ -300,7 +301,12 @@ export function ProduceForm({
                   setPhoto(await localProducePhoto(file));
                   setError("");
                 } catch (error) {
-                  setError(t(error instanceof Error ? error.message : "Unable to read image."));
+                  const message = error instanceof Error ? error.message : "";
+                  setError(
+                    ["Choose an image file.", "Image must be smaller than 10 MB."].includes(message)
+                      ? message
+                      : "Unable to read image.",
+                  );
                 } finally {
                   setPhotoLoading(false);
                 }
@@ -343,7 +349,7 @@ export function ProduceForm({
       )}
       {error && (
         <p role="alert" className="text-sm text-destructive">
-          {error}
+          {t(error)}
         </p>
       )}
       <p className="text-xs text-muted-foreground">

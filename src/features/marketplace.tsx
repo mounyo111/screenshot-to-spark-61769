@@ -195,7 +195,7 @@ export function Marketplace({ q = "" }: { q?: string }) {
         </span>
         <div className="flex items-center gap-3">
           <select
-            aria-label="Sort"
+            aria-label={t("Sort")}
             value={sort}
             onChange={(e) => setSort(e.target.value)}
             className="max-w-[170px] bg-transparent text-sm"
@@ -208,8 +208,8 @@ export function Marketplace({ q = "" }: { q?: string }) {
             variant="ghost"
             size="icon"
             onClick={() => setList(!list)}
-            title="Grid / list"
-            aria-label="Grid / list"
+            title={t("Grid / list")}
+            aria-label={t("Grid / list")}
           >
             {list ? <Grid2X2 /> : <List />}
           </Button>

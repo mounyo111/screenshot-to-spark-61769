@@ -20,7 +20,7 @@ A multilingual agricultural-commerce frontend prototype built with [Lovable](htt
 
 ## Localization and sample data
 
-English, Kiswahili, French, Spanish and Arabic cover navigation, crop names, common forms, statuses, trade actions and prototype notices. Arabic switches the document to right-to-left. Dates and numbers are formatted for the selected language. Proper names, unit identifiers and prices remain unchanged. Some minor accessibility labels, performance labels and support wording still fall back to English. User-created descriptions and messages are not automatically translated.
+English, Kiswahili, French, Spanish and Arabic cover navigation, crop names, forms, validation, statuses, trade actions, accessibility labels, empty states and prototype notices. Arabic switches the document to right-to-left. Dates and numbers are formatted for the selected language. Proper names and prices remain unchanged. User-created descriptions and messages are not automatically translated.
 
 Shared types and fictional records live in `src/types` and `src/data`. Pure matching, pooling and trade rules are in `src/lib`. Screens derive current data through shared selectors; browser changes and preferences use localStorage and hydrate after mount.
 
@@ -30,7 +30,7 @@ This is **local demo data, not real commerce**. No login, database, live AI, rea
 
 ## Verification
 
-Unit tests cover the exact 450/500 kg matching story, adjusted quantities, availability filtering, 1,000 kg pooled supply, contribution clamping, unit conversion and invalid trade transitions. Route tests cover every page. Browser checks exercised listing creation in Kiswahili, buyer request creation, matching updates, pool completion, guarded trade progression, message persistence, photo selection, listing edits, favorites, local reservations, accessibility, reset and desktop/mobile layouts. Preview compilation passed; no manual production build was run (Lovable manages compilation).
+The 39 unit and route tests cover the exact 450/500 kg matching story, unique capped allocations, adjusted quantities, availability filtering, 1,000 kg pooled supply, contribution clamping, unit conversion, localization and the complete guarded trade lifecycle. Browser checks exercised the full listing-to-inquiry-to-completed-trade journey, offer decline, state persistence, live language switching and all five languages. A 129-check screen/layout audit found no horizontal overflow at mobile, tablet or desktop sizes. Preview compilation passed; no manual production build was run (Lovable manages compilation).
 
 ```sh
 bun install
