@@ -18,7 +18,10 @@ export function Settings() {
   const [location, setLocation] = useState<LocationId>(me.locationId);
   const [reset, setReset] = useState(false);
   const [help, setHelp] = useState(false);
-  useEffect(() => { setName(me.name); setLocation(me.locationId); }, [me.id, me.name, me.locationId]);
+  useEffect(() => {
+    setName(me.name);
+    setLocation(me.locationId);
+  }, [me.id, me.name, me.locationId]);
   function toggle(key: keyof Preferences, label: string) {
     return (
       <label className="flex items-center justify-between gap-4 border-b py-4 text-sm" key={key}>

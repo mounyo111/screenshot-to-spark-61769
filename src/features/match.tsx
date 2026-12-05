@@ -147,7 +147,8 @@ export function SmartMatch({ request }: { request?: string }) {
             <div className="mb-5 rounded-lg bg-secondary p-4">
               <p className="text-xs font-semibold uppercase text-primary">{t("Allocation plan")}</p>
               <p className="mt-2 text-lg font-semibold tabular-nums">
-                {result.allocations.map((a) => number(a.allocatedKg)).join(" + ")} = {number(result.matchedKg)} kg
+                {result.allocations.map((a) => number(a.allocatedKg)).join(" + ")} ={" "}
+                {number(result.matchedKg)} kg
               </p>
               <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
                 {t("Matched by crop, distance, price, availability and grade.")}

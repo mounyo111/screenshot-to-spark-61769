@@ -61,7 +61,9 @@ export function Assistant() {
         <div className="min-h-64 space-y-5">
           {messages.map((m, i) => (
             <div key={i}>
-              <p className="mb-3 border-b pb-3 text-sm">{m.promptKey ? t(m.promptKey) : m.prompt}</p>
+              <p className="mb-3 border-b pb-3 text-sm">
+                {m.promptKey ? t(m.promptKey) : m.prompt}
+              </p>
               <div className="border-s-2 border-primary ps-4">
                 <span className="text-xs font-semibold text-primary">{t("Sample response")}</span>
                 <p className="mt-2 text-sm leading-relaxed">

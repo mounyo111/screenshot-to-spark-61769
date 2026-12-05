@@ -41,11 +41,11 @@ export function Messages({ seller, context }: { seller?: string; context?: strin
           ),
       );
     }
-  }, [seller, context, me.id]);
+  }, [seller, context, me.id, state]);
   const current = conversations.find((c) => c.id === (active ?? conversations[0]?.id));
   useEffect(() => {
     if (current) markConversationRead(current.id);
-  }, [current?.id]);
+  }, [current]);
   useEffect(() => {
     end.current?.scrollIntoView({ block: "nearest" });
   }, [current?.messages.length]);

@@ -46,6 +46,7 @@ A final 129-check audit covered all sixteen routes in all five languages plus mo
 - Stored sample-assistant response keys and quantities rather than translated response strings; added deterministic gap-question recognition for all five languages without implying AI.
 - Added specific missing-profile, missing-passport and no-conversation states; localized the not-found and error screens.
 - Clarified sample impact metrics, Pi integration preview wording and the unverified passport journey.
+- Made mobile Farmer/Buyer selection close the navigation drawer so it no longer covers the selected role’s content.
 
 ### Verification results
 
@@ -54,7 +55,7 @@ A final 129-check audit covered all sixteen routes in all five languages plus mo
 - **Layout/language audit:** 129 checks, zero horizontal-overflow failures; zero page errors.
 - **Build:** Lovable's automatic preview build reports `build OK`.
 - **Typecheck:** no standalone typecheck script is configured in `package.json`.
-- **Lint:** final full-project result pending.
+- **Lint:** focused ESLint on all 16 changed TypeScript source/test files passed with zero errors or warnings. The full-project `bun run lint` command was attempted twice but timed out at 180 seconds and 600 seconds without reporting a code error.
 
 ### Remaining disconnected integrations
 

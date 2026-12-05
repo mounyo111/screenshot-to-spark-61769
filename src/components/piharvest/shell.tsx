@@ -105,7 +105,10 @@ export function AppShell({ children }: { children: ReactNode }) {
                 size="sm"
                 variant={state.role === role ? "default" : "ghost"}
                 className="flex-1"
-                onClick={() => setRole(role)}
+                onClick={() => {
+                  setRole(role);
+                  setMenu(false);
+                }}
               >
                 {t(role === "farmer" ? "Farmer" : "Buyer")}
               </Button>

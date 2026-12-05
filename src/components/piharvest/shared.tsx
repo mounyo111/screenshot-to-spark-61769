@@ -58,7 +58,13 @@ export function Status({ value }: { value: string }) {
     </span>
   );
 }
-export function Empty({ title = "No results", children }: { title?: string; children?: ReactNode }) {
+export function Empty({
+  title = "No results",
+  children,
+}: {
+  title?: string;
+  children?: ReactNode;
+}) {
   const { t } = useI18n();
   return (
     <div className="py-16 text-center">

@@ -22,7 +22,9 @@ export function Marketplace({ q = "" }: { q?: string }) {
   const users = useUsers();
   const state = useDemoState();
   const [query, setQuery] = useState(q);
-  useEffect(() => { setQuery(q); }, [q]);
+  useEffect(() => {
+    setQuery(q);
+  }, [q]);
   const [category, setCategory] = useState("all");
   const [location, setLocation] = useState("all");
   const [grade, setGrade] = useState("all");

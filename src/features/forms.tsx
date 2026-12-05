@@ -148,8 +148,14 @@ export function ProduceForm({
       editRequest?.notes?.text[language] ??
       "",
   );
-  const originalDescription = editListing?.description.text[language] ?? editListing?.description.text[editListing.description.original] ?? "";
-  const originalNotes = editRequest?.notes?.text[language] ?? editRequest?.notes?.text[editRequest.notes.original] ?? "";
+  const originalDescription =
+    editListing?.description.text[language] ??
+    editListing?.description.text[editListing.description.original] ??
+    "";
+  const originalNotes =
+    editRequest?.notes?.text[language] ??
+    editRequest?.notes?.text[editRequest.notes.original] ??
+    "";
   const [delivery, setDelivery] = useState(editListing?.delivery ?? true);
   const [pickup, setPickup] = useState(editListing?.pickup ?? true);
   const [error, setError] = useState("");
@@ -190,7 +196,10 @@ export function ProduceForm({
         harvestDate: date,
         availableFrom: available,
         grade: grade === "any" ? ("B" as Grade) : grade,
-        description: editListing && description === originalDescription ? editListing.description : { original: language, text: { [language]: description } },
+        description:
+          editListing && description === originalDescription
+            ? editListing.description
+            : { original: language, text: { [language]: description } },
         delivery,
         pickup,
         status: draft ? ("draft" as const) : ("active" as const),
@@ -205,7 +214,10 @@ export function ProduceForm({
         requiredBy: date,
         quality: grade,
         status: draft ? ("draft" as const) : ("open" as const),
-        notes: editRequest?.notes && description === originalNotes ? editRequest.notes : { original: language, text: { [language]: description } },
+        notes:
+          editRequest?.notes && description === originalNotes
+            ? editRequest.notes
+            : { original: language, text: { [language]: description } },
       };
       if (editRequest) updateRequest(editRequest.id, value);
       else createRequest(value);

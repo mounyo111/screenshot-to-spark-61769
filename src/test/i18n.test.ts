@@ -14,12 +14,15 @@ const requiredKeys = [
 ];
 
 describe("PiHarvest localization", () => {
-  it.each(translatedLanguages)("%s resolves core screens, validation and demo labels", (language) => {
-    for (const key of requiredKeys) {
-      expect(translate(language, key)).not.toBe(key);
-      expect(translate(language, key)).not.toBe(translate("en", key));
-    }
-  });
+  it.each(translatedLanguages)(
+    "%s resolves core screens, validation and demo labels",
+    (language) => {
+      for (const key of requiredKeys) {
+        expect(translate(language, key)).not.toBe(key);
+        expect(translate(language, key)).not.toBe(translate("en", key));
+      }
+    },
+  );
 
   it("interpolates the remaining pool quantity at render time", () => {
     const result = translate("en", "Remaining gap: {kg} kg", { kg: 50 });
